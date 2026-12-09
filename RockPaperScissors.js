@@ -1,6 +1,35 @@
-playGame();
 
+let rockButton = document.getElementById("rockButton");
+let paperButton = document.getElementById("paperButton")
+let scissorsButton = document.getElementById("scissorsButton")
+let rockPress = false;
+let paperPress = false;
+let scissorsPress = false;
 
+rockButton.addEventListener("pointerdown", event =>{
+    event.target.style.transform = "translateY(8px)";
+    event.target.style.boxShadow = "none";
+})
+rockButton.addEventListener("pointerup", event =>{
+    event.target.style.transform = "translateY(0)"
+    event.target.style.boxShadow = "0 8px dimgrey";
+})
+paperButton.addEventListener("pointerdown", event =>{
+    event.target.style.transform = "translateY(8px)";
+    event.target.style.boxShadow = "none";
+})
+paperButton.addEventListener("pointerup", event =>{
+    event.target.style.transform = "translateY(0)"
+    event.target.style.boxShadow = "0 8px dimgrey";
+})
+scissorsButton.addEventListener("pointerdown", event =>{
+    event.target.style.transform = "translateY(8px)";
+    event.target.style.boxShadow = "none";
+})
+scissorsButton.addEventListener("pointerup", event =>{
+    event.target.style.transform = "translateY(0)"
+    event.target.style.boxShadow = "0 8px dimgrey";
+})
 
 
 function playGame(){
@@ -8,17 +37,8 @@ function playGame(){
     let cpuScore = 0;
     let userChoice = getUserChoice();
     let cpuChoice = getCpuChoice();
-    for (let i = 0; i < 4; i++){
-        let outcome = playRound(getCpuChoice(), getUserChoice())
-        if (outcome === "Win"){
-            userScore++;
-        } else if (outcome === "Lose"){
-            cpuScore++;
-        }
-        console.log("Score\n" +
-                    "User: " + userScore +
-                    "\nCPU: " + cpuScore)
-    }
+
+
     function playRound(cpuChoice, userChoice){
         if (userChoice === "Invalid"){
             console.log("Invalid input")
@@ -35,7 +55,6 @@ function playGame(){
             return "Lose";
         }
     }
-
     function getCpuChoice(){
         let choice = Math.random();
         if (choice > 0.33){
@@ -46,13 +65,8 @@ function playGame(){
             return "SCISSORS";
         }
     }
-
     function getUserChoice(){
-        let userChoice = prompt("Please enter your choice").toUpperCase();
-        if (userChoice !== "ROCK" && userChoice !== "PAPER" && userChoice !== "SCISSORS"){
-            return "Invalid";
-        }
-        return userChoice;
+
     }
 
 }
