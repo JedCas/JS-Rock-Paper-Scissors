@@ -1,32 +1,66 @@
-body{
+body {
+    user-select: none;
+    background-color: #C6C8EE;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.block{
+
+.block {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-evenly;
+    gap: 50px;
 }
-.buttons{
+
+.buttons {
     width: 150%;
     display: flex;
     justify-content: space-evenly;
 }
-button{
+
+button {
     font-family: sans-serif;
     font-weight: bold;
-    background-color: darkgrey;
+    background-color: #FCFCFF;
     height: 5rem;
     width: 7.5rem;
     border-style: none;
     border-radius: 10px;
-    box-shadow:  0 8px dimgrey;
+    box-shadow: 0 8px dimgrey;
 }
-#scoreBox {
-    width: 10rem;
 
-    border: 1px solid black;
-    margin: 50px;
+#scoreBox {
+    font-family: "Roboto Light", sans-serif;
+    width: 10rem;
+    height: 5rem;
+    background-color: #FCFCFF;
+    border-radius: 10px;
+    box-shadow: 0 8px dimgrey;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.score {
+    text-wrap: wrap;
+    font-size: 25px;
+    text-align: center;
+    width: 40%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#msgBox{
+    width: 80%;
+    height: 50px;
+    background-color: #FCFCFF;
+    border-radius: 10px;
+    box-shadow: 0 8px dimgrey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Roboto Light", sans-serif;
+    font-size: 15px;
 }
